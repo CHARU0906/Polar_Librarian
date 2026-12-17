@@ -1,0 +1,272 @@
+{
+  "_note": "DRAFT. Written from public treaty knowledge. Verify each expected keyword against YOUR PDFs and edit 'expected_sources' substrings to match your file names. Add 5+ questions from your station/equipment manuals.",
+  "questions": [
+    {
+      "id": "p01",
+      "type": "answerable",
+      "query": "For what purposes may Antarctica be used under the Antarctic Treaty?",
+      "expected_sources": [
+        "antarctic_treaty"
+      ],
+      "expected_keywords": [
+        "peaceful"
+      ]
+    },
+    {
+      "id": "p02",
+      "type": "answerable",
+      "query": "Are nuclear explosions allowed in Antarctica?",
+      "expected_sources": [
+        "antarctic_treaty"
+      ],
+      "expected_keywords": [
+        "nuclear",
+        "prohibited"
+      ]
+    },
+    {
+      "id": "p03",
+      "type": "answerable",
+      "query": "Which area does the Antarctic Treaty apply to?",
+      "expected_sources": [
+        "antarctic_treaty"
+      ],
+      "expected_keywords": [
+        "60"
+      ]
+    },
+    {
+      "id": "p04",
+      "type": "answerable",
+      "query": "Do observers have the right to inspect stations, and when?",
+      "expected_sources": [
+        "antarctic_treaty"
+      ],
+      "expected_keywords": [
+        "observer",
+        "any time"
+      ]
+    },
+    {
+      "id": "p05",
+      "type": "answerable",
+      "query": "Under whose jurisdiction are observers while in Antarctica?",
+      "expected_sources": [
+        "antarctic_treaty"
+      ],
+      "expected_keywords": [
+        "nationals",
+        "jurisdiction"
+      ]
+    },
+    {
+      "id": "p06",
+      "type": "answerable",
+      "query": "What does the Antarctic Treaty say about territorial claims?",
+      "expected_sources": [
+        "antarctic_treaty"
+      ],
+      "expected_keywords": [
+        "claim"
+      ]
+    },
+    {
+      "id": "p07",
+      "type": "answerable",
+      "query": "After how many years can a review conference of the Antarctic Treaty be requested?",
+      "expected_sources": [
+        "antarctic_treaty"
+      ],
+      "expected_keywords": [
+        "thirty"
+      ]
+    },
+    {
+      "id": "p08",
+      "type": "answerable",
+      "query": "Is scientific investigation in Antarctica free?",
+      "expected_sources": [
+        "antarctic_treaty"
+      ],
+      "expected_keywords": [
+        "freedom",
+        "scientific"
+      ]
+    },
+    {
+      "id": "p09",
+      "type": "answerable",
+      "query": "Who has sovereignty over Svalbard under the 1920 treaty?",
+      "expected_sources": [
+        "svalbard"
+      ],
+      "expected_keywords": [
+        "norway",
+        "sovereignty"
+      ]
+    },
+    {
+      "id": "p10",
+      "type": "answerable",
+      "query": "May naval bases or fortifications be built on Svalbard?",
+      "expected_sources": [
+        "svalbard"
+      ],
+      "expected_keywords": [
+        "naval base",
+        "fortification"
+      ]
+    },
+    {
+      "id": "p11",
+      "type": "answerable",
+      "query": "Do nationals of other Contracting Parties have equal access to Svalbard waters and ports?",
+      "expected_sources": [
+        "svalbard"
+      ],
+      "expected_keywords": [
+        "equal",
+        "access"
+      ]
+    },
+    {
+      "id": "p12",
+      "type": "answerable",
+      "query": "What must Norway do to protect the fauna and flora of Svalbard?",
+      "expected_sources": [
+        "svalbard"
+      ],
+      "expected_keywords": [
+        "preserv"
+      ]
+    },
+    {
+      "id": "p13",
+      "type": "answerable",
+      "query": "Are mineral resource activities allowed in Antarctica?",
+      "expected_sources": [
+        "madrid"
+      ],
+      "expected_keywords": [
+        "mineral",
+        "prohibited"
+      ]
+    },
+    {
+      "id": "p14",
+      "type": "answerable",
+      "query": "What must be done before starting an activity in Antarctica that may affect the environment?",
+      "expected_sources": [
+        "madrid"
+      ],
+      "expected_keywords": [
+        "environmental impact"
+      ]
+    },
+    {
+      "id": "p15",
+      "type": "answerable",
+      "query": "Is a permit needed to take native mammals or birds in Antarctica?",
+      "expected_sources": [
+        "madrid"
+      ],
+      "expected_keywords": [
+        "permit"
+      ]
+    },
+    {
+      "id": "p16",
+      "type": "multi_doc",
+      "query": "Compare whether military bases are allowed in Antarctica and on Svalbard.",
+      "expected_sources": [
+        "antarctic_treaty",
+        "svalbard"
+      ],
+      "expected_keywords": [
+        "military",
+        "naval base"
+      ]
+    },
+    {
+      "id": "p17",
+      "type": "multi_doc",
+      "query": "Which treaty gives one country sovereignty and which freezes territorial claims: Svalbard or Antarctica?",
+      "expected_sources": [
+        "antarctic_treaty",
+        "svalbard"
+      ],
+      "expected_keywords": [
+        "sovereignty",
+        "claim"
+      ]
+    },
+    {
+      "id": "p18",
+      "type": "multi_doc",
+      "query": "Does the Antarctic Treaty or the Madrid Protocol prohibit mineral activity, and what does each say?",
+      "expected_sources": [
+        "antarctic_treaty",
+        "madrid"
+      ],
+      "expected_keywords": [
+        "mineral"
+      ]
+    },
+    {
+      "id": "p19",
+      "type": "unanswerable",
+      "query": "What is the maximum speed limit for snowmobiles at a research station?",
+      "expected_sources": [],
+      "expected_keywords": []
+    },
+    {
+      "id": "p20",
+      "type": "unanswerable",
+      "query": "How much does an expedition permit cost?",
+      "expected_sources": [],
+      "expected_keywords": []
+    },
+    {
+      "id": "p21",
+      "type": "unanswerable",
+      "query": "What is the radio frequency for emergency calls in Longyearbyen?",
+      "expected_sources": [],
+      "expected_keywords": []
+    },
+    {
+      "id": "p22",
+      "type": "unanswerable",
+      "query": "What is the fine for littering in Antarctica?",
+      "expected_sources": [],
+      "expected_keywords": []
+    },
+    {
+      "id": "p23",
+      "type": "unanswerable",
+      "query": "Who won the 2022 football world cup?",
+      "expected_sources": [],
+      "expected_keywords": []
+    },
+    {
+      "id": "p24",
+      "type": "unanswerable",
+      "query": "What is the minimum wage in Norway?",
+      "expected_sources": [],
+      "expected_keywords": []
+    },
+    {
+      "id": "p25",
+      "type": "unanswerable",
+      "query": "How many people winter at Halley station?",
+      "expected_sources": [],
+      "expected_keywords": []
+    },
+    {
+      "id": "p26",
+      "type": "unanswerable",
+      "query": "What brand of cold-weather boots does IAATO recommend?",
+      "expected_sources": [],
+      "expected_keywords": []
+    }
+  ]
+}
