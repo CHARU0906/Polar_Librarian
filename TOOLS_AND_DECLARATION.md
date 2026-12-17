@@ -3,6 +3,7 @@
 ## Pre-event work (declared per the rules)
 This project started from an earlier research prototype, an industrial SOP question-answering assistant
 (ingestion, Chroma + BM25 hybrid search, re-ranker, verifier, FastAPI + HTML frontend), built **before** the event.
+The verify-then-cite design was evaluated in a paper written before the event: "Does Verifier Size Matter? Separate Answer Verification and Fabricated Answers in a Local Knowledge Assistant with Small Language Models" (manuscript submitted to *Results in Engineering*; authors N. Vijayaraj, S. Sriram, H. Balabommu, G. Choudhary, T. Murugan). Its data and code are in the author's GitHub repository `SOP_ASSISTANT`.
 Its README and experiment kit are kept in `archive/`, `eval/` and `analysis/`.
 
 Built **during** the event: Polar Librarian rebrand and UI; Unicode-safe ingestion and table-aware chunking; refusal gate and

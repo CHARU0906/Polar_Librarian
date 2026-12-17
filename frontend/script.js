@@ -1,6 +1,6 @@
 // script.js — talks to the FastAPI backend at API_BASE.
 // Change this if your backend runs on a different host/port.
-const API_BASE = "http://127.0.0.1:8000";
+const API_BASE = "http://127.0.0.1:8100";
 const SESSION_ID = "web_" + Math.random().toString(36).slice(2, 10);
 let currentSessionId = SESSION_ID; // reuse the randomly generated one as the initial session
 

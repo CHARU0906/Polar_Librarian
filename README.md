@@ -25,6 +25,9 @@ Nothing leaves the machine: Ollama for the model, Chroma + BM25 for the index, n
 
 ## Run it (offline after the first model download)
 
+**Easiest on Windows:** double-click `Open_Polar_Librarian.bat`. It starts Ollama if needed, builds the index on first run, starts the API and the page, and opens http://localhost:5500.
+
+
 ```powershell
 pip install -r requirements.txt
 ollama pull llama3.2:3b
@@ -71,23 +74,44 @@ documents and the ATCM visitor-guidelines resolution. Numbers are from `python -
 |---|---|---|---|---|
 | BM25 only | 88.9 | 33.3 | 0 | 0 |
 | Dense only | 94.4 | 66.7 | 0 | 0 |
-| Hybrid (BM25 + dense) | 94.4 | 66.7 | 0 | 0 |
-| Hybrid + re-rank | 83.3 | 33.3 | 0 | 0 |
-| + refusal gate (threshold -2) | 83.3 | 33.3 | 87.5 | 0 |
-| + query aliases (Svalbard = Spitsbergen) | 83.3 | 66.7 | 87.5 | 5.6 |
+| Hybrid (BM25 + dense) | 88.9 | 33.3 | 0 | 0 |
+| Hybrid + re-rank | 77.8 | 0 | 0 | 0 |
+| + refusal gate (threshold -2) | 77.8 | 0 | 87.5 | 5.6 |
+| + query aliases (Svalbard = Spitsbergen) | 77.8 | 33.3 | 87.5 | 11.1 |
 
-What it shows: hybrid beats BM25 alone; the refusal gate is what produces "not in the library" (0 to 87.5%);
-the 1920 treaty says "Spitsbergen", so without the alias table a "Svalbard" question never finds it (multi-doc 33 to 67).
-Honest limits: the small re-ranker (MiniLM-L6) *lowered* hit rate on 3 questions (e.g. it ranks the Madrid Protocol's
+**Full pipeline with the 1B model** (`llama3.2:1b-instruct-q4_K_M`, includes LLM answers and verifier; 26 questions):
+
+| configuration | retrieval_hit % | multi_doc_hit % | correct_refusal % | false_refusal % | answered_ok % | faithful % |
+|---|---|---|---|---|---|---|
+| full pipeline, 1B model | 83.3 | 66.7 | 87.5 | 11.1 | 77.8 | 81.2 |
+
+Note: the retrieval-only table above was re-run on the final, verified question set (p18 rewritten); the 1B full-pipeline row was run on the earlier wording of that one question, so treat it as approximate.
+
+`faithful` is judged by the same small model, so it is indicative only. The 3B model did not fit in this laptop's RAM.
+
+What it shows: dense-only retrieval was strongest on this small library (94.4%), hybrid matched BM25 (88.9%), so hybrid's value here is unproven; the refusal gate is what produces "not in the library" (0 to 87.5%);
+the 1920 treaty says "Spitsbergen", so without the alias table a "Svalbard" question never finds it (multi-doc 0 to 33).
+Honest limits: the small re-ranker (MiniLM-L6) *lowered* hit rate on several questions (e.g. it ranks the Madrid Protocol's
 own "review after 50 years" clause above the Antarctic Treaty's "thirty years"); try `SOP_RERANK_MODEL`. Answer-quality
 and faithfulness rows need the 3B model (not run: it does not fit in this laptop's free RAM). Re-run `--calibrate`
 after changing documents or the re-ranker.
+
+### Why the 1B faithfulness number is weak (prior measurement)
+The design of the verifier step comes from our pre-event paper (see `TOOLS_AND_DECLARATION.md`), which measured it on the same
+laptop (i5-1235U, 16 GB, CPU only). Finding: a 1B verifier barely reduces fabrication (73% to 69%), while a 3B verifier cuts it
+to 14% (with 22% false declines); with 3B generator and verifier, fabrication fell 40% to 17% on SQuAD 2.0 at about 2.4x the
+response time. So the 81.2% `faithful` figure above (1B judging 1B) should be read as an upper-bound, not as evidence of
+faithfulness; the 3B run is the measurement that matters.
 
 ## Settings (environment variables)
 
 `SOP_GENERATOR_MODEL` (default llama3.2:3b) · `SOP_EMBED_MODEL` (use a multilingual model + fresh data dir for
 direct cross-lingual retrieval) · `SOP_REFUSE_BELOW` · `SOP_RERANK` · `SOP_REFUSAL_GATE` ·
 `SOP_USE_VERIFICATION` · `SOP_TABLE_ROWS_PER_CHUNK` · `SOP_NUM_CTX` · `SOP_NUM_GPU` · `SOP_CHUNK_SIZE` · `SOP_DATA_DIR` · `SOP_LIBRARY_NAME`
+
+## More documents
+
+`SUMMARY.md` (one page), `ARCHITECTURE.md` (diagram), `TOOLS_AND_DECLARATION.md`, `DOCUMENTS.md`, `Polar_Librarian_pitch.pptx` (slides).
 
 ## Origin
 
